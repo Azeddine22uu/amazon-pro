@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="دليل منتجات حقيقي مع روابط شراء مباشرة من أمازون. استبدل AFFILIATE_TAG برابط الأفيليت الخاص بك." />
+  <meta name="keywords" content="تسوق, أمازون, منتجات, أفضل المبيعات, هدايا" />
+  <title>موقع منتجات حقيقي - 150 منتج</title>
+  <style>
+    :root{--bg:#f7f9fb;--card:#fff;--accent:#0073e6;--cta:#ff6600}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;padding-bottom:60px;background:var(--bg);color:#111}
+    header{background:var(--accent);color:#fff;padding:28px 16px;text-align:center}
+    header h1{margin:0 0 6px;font-size:20px}
+    header p{margin:0;opacity:.9}
+    .wrap{max-width:1200px;margin:20px auto;padding:0 16px}
+    .ad-top{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,#fff8f0,#fff);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .ad-top img{width:140px;height:90px;object-fit:cover;border-radius:8px}
+    .ad-top .ad-body{flex:1}
+    .ad-top .ad-body h3{margin:0 0 6px}
+    .ad-top .ad-body p{margin:0 0 8px;color:#333}
+    .ad-top .ad-cta{display:flex;gap:8px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;color:#fff;font-weight:600}
+    .btn-primary{background:var(--accent)}
+    .btn-ad{background:var(--cta)}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:20px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 20px rgba(12,32,60,.06);display:flex;flex-direction:column;height:100%}
+    .thumb{width:100%;height:160px;border-radius:8px;object-fit:cover;background:#eee}
+    .title{font-size:15px;margin:10px 0 6px;flex:0}
+    .desc{font-size:13px;color:#444;flex:0}
+    .card-footer{margin-top:auto;display:flex;gap:8px;align-items:center}
+    .small{font-size:12px;color:#666}
+
+    /* load more */
+    .load-more{display:block;margin:26px auto 56px;padding:12px 18px;border-radius:10px;background:#222;color:#fff;text-align:center;width:220px;text-decoration:none}
+
+    footer{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:10px 14px;text-align:center;font-size:13px}
+
+    /* popup ad */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center}
+    .modal .panel{background:#fff;padding:18px;border-radius:10px;max-width:480px;width:92%}
+    .close-x{float:right;background:#eee;border-radius:6px;padding:6px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+
+    @media (max-width:600px){.ad-top{flex-direction:column;align-items:flex-start}.ad-top img{width:100%;height:160px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>موقع منتجات حقيقي — 150 منتج للعرض</h1>
+    <p>روابط مباشرة للبحث عن المنتج في أمازون (استبدل AFFILIATE_TAG بوسم الأفيليت الخاص بك)</p>
+  </header>
+
+  <main class="wrap">
+    <!-- إعلان علوي قابل للنقر -->
+    <section class="ad-top">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=140&auto=format&fit=crop&crop=entropy" alt="Ad banner">
+      <div class="ad-body">
+        <h3>عرض إعلاني مميز — لا تفوت!</h3>
+        <p>اضغط على الزر أدناه لفتح العرض. سيتم فتح الرابط في نافذة جديدة.</p>
+        <div class="ad-cta">
+          <a id="adOpenBtn" class="btn btn-ad" href="#">فتح العرض</a>
+          <a class="btn btn-primary" href="#products">تصفح المنتجات</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- منتجات -->
+    <section id="products" class="grid" aria-live="polite"></section>
+
+    <a id="loadMore" class="load-more" href="#">تحميل المزيد من المنتجات</a>
+  </main>
+
+  <!-- modal popup -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong>عرض إعلاني</strong>
+        <button id="closeModal" class="close-x" aria-label="إغلاق">✕</button>
+      </div>
+      <p>ستفتح الصفحة التالية: <span id="adLinkText"></span></p>
+      <p style="margin-top:12px"><a id="modalOpen" class="btn btn-ad" href="#" target="_blank">فتح العرض الآن</a></p>
+    </div>
+  </div>
+
+  <footer>&copy; 2025 — موقع المنتجات. يمكنك استبدال "AFFILIATE_TAG" بوسم الأفيليت الخاص بك</footer>
+
+  <script>
+    // ======= CONFIG =======
+    // استبدل هذا بالـ Affiliate tag الخاص بك (مثال: yourtag-20)
+    const AFFILIATE_TAG = 'AFFILIATE_TAG';
+
+    // الرابط الإعلاني الذي أعطاه المستخدم
+    const PROMO_LINK = 'https://www.effectivegatecpm.com/bf6iit2d6?key=cdd3f1b6f63f4fea3315e7449c47f481';
+
+    // لائحة أسماء منتجات حقيقية شائعة — سنحوّلها إلى روابط البحث في أمازون
+    const productNames = [
+      'Apple AirPods Pro', 'Samsung Galaxy S23', 'Sony WH-1000XM5', 'Kindle Paperwhite', 'Instant Pot Duo',
+      'Ninja Air Fryer', 'Fitbit Charge 5', 'MacBook Air M2', 'Anker Power Bank', 'Logitech MX Master 3',
+      'GoPro HERO11', 'Dyson V11 Vacuum', 'Bose QuietComfort Earbuds', 'Nintendo Switch OLED', 'Roku Streaming Stick',
+      'Canon EOS R10', 'Sony a6400', 'JBL Flip 5', 'TP-Link Archer AX50', 'Seagate 2TB External HDD',
+      'WD 1TB SSD', 'SanDisk 256GB MicroSD', 'Philips Hue Starter Kit', 'Google Nest Hub', 'Amazon Echo Dot',
+      'Razer DeathAdder V2', 'Corsair K70 Keyboard', 'Asus TUF Gaming Laptop', 'Dell XPS 13', 'HP Envy 13',
+      'HyperX Cloud II', 'Eufy RoboVac 11S', 'Oral-B Pro 1000', 'Braun Electric Shaver', 'Philips Airfryer XXL',
+      'Le Creuset Dutch Oven', 'KitchenAid Stand Mixer', 'Oculus Quest 2', 'Himalayan Salt Lamp', 'Ring Video Doorbell',
+      'SimpliSafe Home Security', 'Tile Mate', 'Garmin Forerunner 255', 'Suunto 5', 'Theragun Pro', 'T-fal Nonstick Pan',
+      'Moleskine Classic Notebook', 'Anova Sous Vide', 'Belkin Wireless Charger', 'Samsung T7 Portable SSD', 'LG UltraWide Monitor',
+      'BenQ 27 Monitor', 'Netgear Nighthawk', 'Brother Laser Printer', 'Epson EcoTank', 'Logitech C920 Webcam', 'Blue Yeti Microphone',
+      'Dyson Airwrap', 'Bissell Carpet Cleaner', 'Cast Iron Skillet', 'Nespresso Vertuo', 'Aeropress Coffee Maker',
+      'Hydro Flask 32oz', 'YETI Rambler 20oz', 'Sennheiser HD 560S', 'Mavic Air 2', 'DJI Mini 3', 'Segway Ninebot', 'Bose 700',
+      'Samsung Galaxy Tab S8', 'iPad Air', 'Microsoft Surface Pro 8', 'Kindle Oasis', 'Tile Pro', 'Wyze Cam v3', 'Eero 6',
+      'Netatmo Weather Station', 'Brother Sewing Machine', 'Fujifilm X-S10', 'Tamron 28-75mm', 'Sigma 35mm f1.4', 'Rode VideoMic',
+      'Elgato Stream Deck', 'Wacom Intuos Pro', 'Blackstone Griddle', 'Weber Spirit II', 'Coleman Camping Tent', 'Therm-a-Rest NeoAir',
+      'Columbia Jacket', 'The North Face Borealis', 'Adidas Ultraboost', 'Nike Air Zoom Pegasus', 'New Balance 990v5',
+      'ASICS Gel-Kayano', 'Kitchen Thermometer', 'Oster Blender', 'Keurig K-Classic', 'Shark Steam Mop', 'iRobot Braava',
+      'SodaStream Fizzi', 'Philips Wake-up Light', 'Sony PlayStation 5', 'Xbox Series X', 'LG OLED TV 55', 'Samsung QLED 65',
+      'Hisense 4K TV', 'Ecovacs Deebot', 'Miele Complete C3', 'Kirkland Multivitamin', 'NatureBox Snacks', 'Garmin Venu 2',
+      'Fitbit Versa 3', 'Beats Studio3', 'Marshall Stanmore II', 'Anova Precision Cooker', 'Baker's Supplies Set', 'Silpat Baking Mat',
+      'Govee LED Strip Lights', 'Philips OneBlade', 'Black+Decker Drill', 'DeWalt 20V Drill', 'Bosch Cordless Drill'
+    ];
+
+    // نولد عناصر الـ products array تلقائياً من الأسماء
+    const products = productNames.map((name, idx) => ({
+      id: idx+1,
+      name,
+      // صورة من unsplash بحثية عامة (لا تنسى استبدالها لو أردت صور المنتجات الحقيقية)
+      image: `https://source.unsplash.com/collection/190727/600x400?sig=${idx}`,
+      // رابط بحث أمازون مع وسم الأفيليت
+      url: `https://www.amazon.com/s?k=${encodeURIComponent(name)}&tag=${AFFILIATE_TAG}`
+    }));
+
+    // Render logic: نحمل المنتجات على دفعات لتجنب ثقل الصفحة
+    const PAGE_SIZE = 20; // عدد المنتجات لكل تحميل
+    let page = 0;
+    const grid = document.querySelector('#products');
+    const loadMoreBtn = document.getElementById('loadMore');
+
+    function renderNext() {
+      const start = page * PAGE_SIZE;
+      const end = start + PAGE_SIZE;
+      const slice = products.slice(start, end);
+      slice.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img class="thumb" src="${p.image}" alt="${p.name}" loading="lazy">
+          <div class="title">${p.name}</div>
+          <div class="desc small">منتج رقم ${p.id} — وصف مختصر. استبدل الوصف بالصفيحة الحقيقية.</div>
+          <div class="card-footer">
+            <a class="btn btn-primary" href="${p.url}" target="_blank">عرض السعر والشراء</a>
+            <div class="small">Amazon search</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      page++;
+      if (page * PAGE_SIZE >= products.length) loadMoreBtn.style.display = 'none';
+    }
+
+    loadMoreBtn.addEventListener('click', (e)=>{e.preventDefault();renderNext();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})});
+
+    // بدءاً نعرض الدفعة الأولى
+    renderNext();
+
+    // ====== Modal ad behaviour ======
+    const modal = document.getElementById('modal');
+    const adOpenBtn = document.getElementById('adOpenBtn');
+    const modalOpen = document.getElementById('modalOpen');
+    const adLinkText = document.getElementById('adLinkText');
+    const closeModal = document.getElementById('closeModal');
+
+    adOpenBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      // نظهر النافذة مع الرابط
+      adLinkText.textContent = PROMO_LINK;
+      modalOpen.href = PROMO_LINK;
+      modal.style.display = 'flex';
+    });
+    closeModal.addEventListener('click', ()=>{modal.style.display='none'});
+    modal.addEventListener('click', (ev)=>{ if(ev.target===modal) modal.style.display='none' });
+
+    // عند فتح modalOpen ينفتح الرابط في تاب جديد (already target blank)
+
+    // صغير: لو أردت إرسال حدث تتبع عند النقر يمكن إضافة fetch لبوابة تحليلات
+  </script>
+</body>
+</html>
